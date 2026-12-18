@@ -244,7 +244,7 @@ Important limitations include:
 - Product-level costs and complete campaign expenses are unavailable.
 - Observed purchasing behavior cannot establish purchases at competing retailers or word-of-mouth referrals.
 
-Consequently, findings are interpreted as observed associations rather than established causal effects. Basket-level selection bias remains: excluded mixed/multi-coupon baskets were larger than retained baskets, and a shared household population does not eliminate differences between included and excluded shopping trips. Broad-coupon attribution is unreliable (16.2% unique-match coverage), so conclusions apply only to successfully matched focused-offer baskets satisfying the eligibility rules — not to all coupons, households, or promotions, and not to incremental spending, profitability, or long-term customer value.
+Consequently, findings are interpreted as observed associations rather than established causal effects. Basket-level selection bias remains: excluded mixed/multi-coupon baskets were larger than retained baskets (median $98.90 vs. $67.80), and retained and excluded baskets share only 89 households, with 103 households exclusive to each group — selection affects both basket and household composition. Broad-coupon attribution is unreliable (16.2% unique-match coverage), so conclusions apply only to successfully matched focused-offer baskets satisfying the eligibility rules — not to all coupons, households, or promotions, and not to incremental spending, profitability, or long-term customer value.
 
 ## Project Roadmap
 
