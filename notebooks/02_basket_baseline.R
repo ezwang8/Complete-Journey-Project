@@ -482,10 +482,13 @@ sym_diffs <- primary_restricted %>%
              transaction_date >= rdate - 90,
              transaction_date < rdate) %>%
       pull(basket_id)
-    transactions %>%
+    remaining <- transactions %>%
       filter(basket_id %in% base_ids, !product_id %in% promoted) %>%
       group_by(basket_id) %>%
-      summarise(s = sum(sales_value, na.rm = TRUE), .groups = "drop") %>%
+      summarise(s = sum(sales_value, na.rm = TRUE), .groups = "drop")
+    tibble(basket_id = base_ids) %>%
+      left_join(remaining, by = "basket_id") %>%
+      mutate(s = coalesce(s, 0)) %>%
       pull(s) %>% median()
   }) %>%
   ungroup() %>%
@@ -617,6 +620,10 @@ pm1_unique <- tx_pm1 %>%
             by = c("household_id", "campaign_id", "coupon_upc",
                    "redemption_date"))
 pm1_baskets <- pm1_unique %>%
+  # A transaction line uniquely matched to two events in the same basket is
+  # counted once in coupon-item sales (no double subtraction).
+  distinct(basket_id, household_id, redemption_date, product_id,
+           transaction_timestamp, sales_value) %>%
   group_by(basket_id, household_id, redemption_date) %>%
   summarise(coupon_item_sales = sum(sales_value, na.rm = TRUE),
             .groups = "drop") %>%
@@ -657,3 +664,28 @@ cat("Household diffs: n =", nrow(hh_primary),
       sd(hh_primary$hh_median_diff)^3, "\n")
 print(summary(hh_primary$hh_median_diff))
 cat("Phase 6 validation checks complete.\n")
+
+# 11.6 Household overlap retained vs excluded
+retained_hh <- unique(recon$household_id[recon$category == "retained"])
+excluded_hh <- unique(recon$household_id[recon$category != "retained"])
+cat("Household overlap: retained", length(retained_hh),
+    "excluded", length(excluded_hh),
+    "intersection", length(intersect(retained_hh, excluded_hh)),
+    "retained-only", length(setdiff(retained_hh, excluded_hh)),
+    "excluded-only", length(setdiff(excluded_hh, retained_hh)), "\n")
+
+# 11.7 +/-1-day candidate-line reuse across events
+line_key <- paste(tx_pm1$basket_id, tx_pm1$product_id,
+                  tx_pm1$transaction_timestamp)
+events_per_line <- tapply(paste(tx_pm1$household_id, tx_pm1$campaign_id,
+                                tx_pm1$coupon_upc, tx_pm1$redemption_date),
+                          line_key, function(x) length(unique(x)))
+cat("PM1 candidate lines:", length(events_per_line),
+    " lines candidate for >1 event:", sum(events_per_line > 1), "\n")
+unique_line_key <- paste(pm1_unique$basket_id, pm1_unique$product_id,
+                         pm1_unique$transaction_timestamp)
+cat("PM1 unique-match lines reused across events:",
+    sum(duplicated(unique_line_key)), "\n")
+cat("PM1 unique matches by day offset:\n")
+print(table(as.integer(pm1_unique$transaction_date -
+                         pm1_unique$redemption_date)))

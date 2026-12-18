@@ -12,8 +12,8 @@ All checks are validation exercises; the primary methodology is unchanged.
 
 Excluded baskets are larger (median basket sales $98.90 vs. $67.80 retained;
 median non-coupon $93.40 vs. $63.05), consistent with mixed/multi-coupon
-trips being bigger shopping trips. Both groups span 192 households — the
-restriction removes baskets, not a distinct household population.
+trips being bigger shopping trips. Both groups contain 192 households, but only 89 overlap (see post-review
+checks below) — household composition differs too.
 
 ## 2. Bootstrap with 10,000 resamples
 Percentile interval, household resampling, seed 20261218:
@@ -45,3 +45,19 @@ carry the conclusion.
 Results are consistent with redemption occurring during larger shopping
 trips. Customer intentions and trip planning are not established.
 Association ≠ incremental spending ≠ profitability ≠ long-term value.
+
+## Post-review implementation checks (2026-12-18)
+1. **Symmetrical zero-spending baskets:** historical baskets containing only
+   promoted products now contribute $0 (all eligible basket IDs preserved,
+   left-join, zero-fill) instead of disappearing. Estimate unchanged:
+   **+$30.12** (CI $17.06–$38.96).
+2. **±1-day alignment clarified:** baseline windows and event exclusions use
+   the recorded redemption date; basket attribution uses the actual basket.
+   Of 4,019 candidate lines, 95 were candidates for >1 event; 6 unique-match
+   lines were reused across events and are now counted once in coupon-item
+   sales. Unique matches by offset: 968 same-day, 149 next-day, 0 prior-day.
+   Estimate unchanged: **+$28.20**, 374 baskets, 210 households.
+3. **Household overlap corrected:** retained 192 households, excluded 192,
+   but intersection is only **89** (103 retained-only, 103 excluded-only).
+   Equal counts did not mean identical membership; included/excluded trips
+   differ in both size and household composition.
