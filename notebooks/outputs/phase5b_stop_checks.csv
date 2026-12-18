@@ -1,0 +1,6 @@
+"criterion","observed","pass"
+"Primary households >= 50",295,TRUE
+"Primary baskets >= 75",631,TRUE
+"Baseline-rule loss <= 60% of deduplicated baskets",0.026,TRUE
+"Broad unique-match coverage >= 40%",0.162,FALSE
+"Broad coverage within 25pp of narrow",0.464,FALSE
