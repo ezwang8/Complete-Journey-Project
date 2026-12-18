@@ -4,3 +4,6 @@ __pycache__/
 .env
 data/costco_companyfacts_full.json
 .Rhistory
+
+# Regenerable analysis datasets
+outputs/*.rds

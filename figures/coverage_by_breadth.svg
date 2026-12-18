@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='504.00pt' height='324.00pt' viewBox='0 0 504.00 324.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1MDQuMDB8MC4wMHwzMjQuMDA='>
+    <rect x='0.00' y='0.00' width='504.00' height='324.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHwzMjQuMDA=)'>
+<rect x='0.000000000000064' y='0.00' width='504.00' height='324.00' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNDEuMDJ8NDk4LjUyfDIzLjU0fDI5MS45NQ=='>
+    <rect x='41.02' y='23.54' width='457.50' height='268.40' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDEuMDJ8NDk4LjUyfDIzLjU0fDI5MS45NQ==)'>
+<polyline points='41.02,240.75 498.52,240.75 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='41.02,162.74 498.52,162.74 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='41.02,84.74 498.52,84.74 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='41.02,279.75 498.52,279.75 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='41.02,201.74 498.52,201.74 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='41.02,123.74 498.52,123.74 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='41.02,45.73 498.52,45.73 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='126.80,291.95 126.80,23.54 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='269.77,291.95 269.77,23.54 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='412.74,291.95 412.74,23.54 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<rect x='62.47' y='216.60' width='128.67' height='63.15' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4682B4;' />
+<rect x='205.44' y='70.58' width='128.67' height='209.17' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4682B4;' />
+<rect x='348.40' y='35.74' width='128.67' height='244.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4682B4;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHwzMjQuMDA=)'>
+<text x='36.09' y='282.89' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='12.34px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='36.09' y='204.89' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='17.38px' lengthAdjust='spacingAndGlyphs'>20%</text>
+<text x='36.09' y='126.88' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='17.38px' lengthAdjust='spacingAndGlyphs'>40%</text>
+<text x='36.09' y='48.88' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='17.38px' lengthAdjust='spacingAndGlyphs'>60%</text>
+<text x='126.80' y='303.17' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='52.23px' lengthAdjust='spacingAndGlyphs'>broad (&gt;100)</text>
+<text x='269.77' y='303.17' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='70.06px' lengthAdjust='spacingAndGlyphs'>medium (21-100)</text>
+<text x='412.74' y='303.17' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='57.25px' lengthAdjust='spacingAndGlyphs'>narrow (&lt;=20)</text>
+<text x='269.77' y='315.88' text-anchor='middle' style='font-size: 11.00px; font-family: "Noto Sans";' textLength='179.94px' lengthAdjust='spacingAndGlyphs'>Coupon breadth (eligible products)</text>
+<text transform='translate(13.33,157.75) rotate(-90.00)' text-anchor='middle' style='font-size: 11.00px; font-family: "Noto Sans";' textLength='125.38px' lengthAdjust='spacingAndGlyphs'>Share uniquely matched</text>
+<text x='41.02' y='14.90' style='font-size: 13.20px; font-family: "Noto Sans";' textLength='326.02px' lengthAdjust='spacingAndGlyphs'>Unique-match coverage collapses for broad coupons</text>
+</g>
+</g>
+</svg>

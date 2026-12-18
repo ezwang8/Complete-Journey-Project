@@ -3,7 +3,7 @@
 
 **Language:** R  
 **Domain:** Marketing Analytics | Customer Analytics | Retail Strategy  
-**Status:** In Active Development
+**Status:** Basket-baseline analysis complete; retention analysis is a future stage
 
 ## Project Overview
 
@@ -16,6 +16,24 @@ The central business question is:
 **Which promotional strategies generate lasting customer value rather than merely encouraging temporary discounted purchases?**
 
 The project approaches this question from both a statistical and a business perspective, emphasizing actionable marketing insights, responsible interpretation of observational data, and the economic implications of promotional decisions.
+
+## Key Finding: Coupon Redemption and Basket Spending
+
+**Coupon redemption baskets exhibit approximately $30 higher spending relative to household historical baselines.**
+
+Analysis of 331 eligible redemption baskets across 192 households identified a median household-level spending difference of **+$30.03** relative to 90-day historical shopping baselines (95% bootstrap confidence interval: $17.24–$39.20, based on 10,000 household resamples).
+
+The association was positive for 77.6% of analyzed households and remained positive across alternative baseline windows, minimum shopping-frequency requirements, outcome definitions, date-alignment rules, and holiday-period exclusion.
+
+The analysis used within-household comparisons, a 90-day historical baseline, household-level bootstrap resampling, and predefined data-quality safeguards. Broad and ambiguously matched coupon redemptions were excluded from the primary analysis to reduce attribution uncertainty: unique-match coverage was 62.6% for narrow coupons but only 16.2% for broad coupons.
+
+These findings identify a robust association between coupon redemption and larger shopping baskets within the eligible sample. They do not establish causal incremental spending or promotional profitability. Results are consistent with redemption occurring during larger shopping trips; shopping-trip selection and campaign timing remain plausible alternative explanations.
+
+![Unique-match coverage by coupon breadth](figures/coverage_by_breadth.svg)
+
+![Household-level spending difference distribution](figures/household_difference_distribution.svg)
+
+![Redemption basket vs household baseline](figures/redemption_vs_baseline.svg)
 
 ## Business Objectives
 
@@ -183,6 +201,10 @@ However, the presence of substantial additional merchandise does not establish t
 
 The next stage compares redemption-associated baskets with the same households' historical purchasing behavior to investigate whether these shopping trips were unusually valuable.
 
+### 7. Within-Household Basket Baseline Analysis
+
+Methodology was specified and reviewed before implementation (see `docs/methodology_brief_v3.md`), including predefined stop criteria. The primary sample requires a uniquely matched focused coupon (breadth ≤100 eligible products), no unresolved redemption events on the household-date, and at least five qualifying non-redemption trips in the prior 90 days. The outcome is non-coupon-item basket sales; the estimand is the median household-level difference versus the household's median qualifying-trip sales, with household cluster bootstrap inference. Full results, sensitivity analyses, and validation checks are in `docs/phase5c_results.md` and `docs/phase6_validation.md`.
+
 ## Preliminary Findings
 
 ### Coupon breadth is associated with higher raw redemption counts.
@@ -222,7 +244,7 @@ Important limitations include:
 - Product-level costs and complete campaign expenses are unavailable.
 - Observed purchasing behavior cannot establish purchases at competing retailers or word-of-mouth referrals.
 
-Consequently, preliminary findings are interpreted as observed associations rather than established causal effects.
+Consequently, findings are interpreted as observed associations rather than established causal effects. Basket-level selection bias remains: excluded mixed/multi-coupon baskets were larger than retained baskets, and a shared household population does not eliminate differences between included and excluded shopping trips. Broad-coupon attribution is unreliable (16.2% unique-match coverage), so conclusions apply only to successfully matched focused-offer baskets satisfying the eligibility rules — not to all coupons, households, or promotions, and not to incremental spending, profitability, or long-term customer value.
 
 ## Project Roadmap
 
@@ -235,30 +257,30 @@ Consequently, preliminary findings are interpreted as observed associations rath
 - [x] Product-level coupon profiling
 - [x] Redemption-to-purchase matching prototype
 - [x] Initial focused-coupon basket case study
-- [ ] Redemption date alignment validation
-- [ ] Household-level basket baseline comparisons
-- [ ] Expanded basket halo analysis
+- [x] Redemption date alignment validation
+- [x] Household-level basket baseline comparisons
+- [x] Expanded basket halo analysis
 - [ ] Customer behavioral segmentation
 - [ ] Repeat purchasing and retention analysis
 - [ ] Promotional incrementality assessment
 - [ ] Marketing economics and profitability sensitivity analysis
-- [ ] Final visualizations and business recommendations
+- [x] Final visualizations and business recommendations
 
 ## Repository Structure
 
-**`notebooks/01_data_inventory.R`**
-
-The current analytical script contains the complete exploratory workflow, organized into numbered sections covering data inventory, quality assessment, coupon performance, product profiling, redemption matching, and preliminary basket analysis.
-
-As the project develops, additional analytical modules, visualizations, and reporting materials will be incorporated into the repository.
+- `notebooks/01_data_inventory.R` — exploration record: inventory, quality, coupon performance, matching prototype, egg case study.
+- `notebooks/02_basket_baseline.R` — feasibility, primary analysis, sensitivities, figures, and Phase 6 validation checks.
+- `docs/` — methodology brief, environment record, feasibility/results/validation reports, implementation walkthrough.
+- `outputs/` — attrition, coverage, eligibility, and sensitivity tables (CSV).
+- `figures/` — analytical figures (SVG), regenerable from the script.
 
 ## Reproducing the Analysis
 
 Install the required R packages:
 
-`install.packages(c("completejourney", "dplyr", "purrr", "tibble"))`
+`install.packages(c("completejourney", "dplyr", "purrr", "tibble", "ggplot2", "tidyr", "svglite", "scales"))`
 
-Open and execute `notebooks/01_data_inventory.R` in RStudio.
+Run `Rscript notebooks/01_data_inventory.R` and `Rscript notebooks/02_basket_baseline.R` from the repository root (or execute in RStudio). Package versions used are recorded in `docs/environment.md`.
 
 The initial datasets are provided through the Complete Journey package. The full transaction dataset is retrieved programmatically during the analysis using `get_transactions()`.
 

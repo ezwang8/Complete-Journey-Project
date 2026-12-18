@@ -1,0 +1,4 @@
+"breadth_band","redemptions","no_match","unique_match","ambiguous","unique_coverage","any_match_coverage","median_breadth"
+"broad (>100)",562,86,91,385,0.161921708185053,0.846975088967972,4241
+"medium (21-100)",923,235,495,193,0.536294691224269,0.745395449620802,44
+"narrow (<=20)",617,187,386,44,0.625607779578606,0.696920583468395,11
